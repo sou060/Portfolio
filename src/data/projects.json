@@ -6,7 +6,8 @@
     "stack": ["Spring Boot", "Spring AI", "Kubernetes", "Redis", "PostgreSQL", "Stripe"],
     "categories": ["java", "ai"],
     "github": "https://github.com/sou060",
-    "live": null
+    "live": null,
+    "caseStudySlug": "distributed-ai-saas"
   },
   {
     "id": 2,
@@ -24,7 +25,8 @@
     "stack": ["React.js", "Flutter", "Spring Boot", "PostgreSQL"],
     "categories": ["java", "react", "ai"],
     "github": "https://github.com/sou060",
-    "live": null
+    "live": null,
+    "caseStudySlug": "knowledgehub-ai"
   },
   {
     "id": 4,

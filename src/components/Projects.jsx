@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import projectsData from '../data/projects.json';
 
@@ -37,13 +38,18 @@ export default function Projects() {
               onClick={() => setActiveFilter(key)}
             >
               {label}
+              {key !== 'all' && (
+                <span className="filter-count">
+                  {projectsData.filter((p) => p.categories.includes(key)).length}
+                </span>
+              )}
             </button>
           ))}
         </div>
 
         <div className={`projects-grid reveal ${isVisible ? 'visible' : ''} reveal-delay-2`}>
           {filteredProjects.map((project) => (
-            <div className="project-card" key={project.id}>
+            <div className="project-card project-card-animated" key={project.id}>
               <div className="project-card-header">
                 <span className="project-card-icon">📁</span>
                 <div className="project-card-links">
@@ -62,6 +68,14 @@ export default function Projects() {
 
               <h3 className="project-card-title">{project.title}</h3>
               <p className="project-card-desc">{project.description}</p>
+              
+              {project.caseStudySlug && (
+                <div style={{ marginBottom: '1rem' }}>
+                  <Link to={`/projects/${project.caseStudySlug}`} className="btn btn-outline" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
+                    Read Case Study →
+                  </Link>
+                </div>
+              )}
 
               <div className="project-card-stack">
                 {project.stack.map((tech) => (
