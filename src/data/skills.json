@@ -1,0 +1,32 @@
+[
+  {
+    "group": "Languages",
+    "color": "#f97583",
+    "items": ["Java", "COBOL", "SQL", "JavaScript"]
+  },
+  {
+    "group": "Frameworks & Libraries",
+    "color": "#79c0ff",
+    "items": ["Spring Boot", "Spring Security", "Spring MVC", "Spring AI", "Hibernate", "JPA", "React.js"]
+  },
+  {
+    "group": "Backend Technologies",
+    "color": "#d2a8ff",
+    "items": ["REST APIs", "Microservices", "JWT Auth", "WebSocket", "CI/CD", "Agile"]
+  },
+  {
+    "group": "Databases",
+    "color": "#7ee787",
+    "items": ["MySQL", "PostgreSQL", "DB2", "Redis"]
+  },
+  {
+    "group": "DevOps & Tools",
+    "color": "#f0883e",
+    "items": ["Kubernetes", "Docker", "AWS", "GCP", "Git", "Maven", "Gradle", "JCL", "IntelliJ IDEA"]
+  },
+  {
+    "group": "Concepts",
+    "color": "#58a6ff",
+    "items": ["OOP", "Multithreading", "Collections", "DSA", "System Design"]
+  }
+]

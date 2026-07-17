@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "company": "Tata Consultancy Services",
+    "badge": "TCS Digital",
+    "role": "Systems Engineer",
+    "period": "Nov 2024 — Present",
+    "location": "Kolkata, India",
+    "bullets": [
+      "Engineered COBOL-to-Java translation layers for a Fortune 500 banking client, modernizing legacy mainframe applications serving 500K+ lines of code.",
+      "Debugged and resolved complex VSAM/QSAM file-handling issues, reducing data-processing failures by 30% across batch workloads.",
+      "Validated DB2 database schemas and query logic during migration, ensuring data integrity for mission-critical BFSI transaction systems.",
+      "Collaborated across cross-functional teams in Agile sprints to deliver incremental modernization milestones on schedule."
+    ]
+  },
+  {
+    "id": 2,
+    "company": "Celebal Technologies",
+    "badge": "Internship",
+    "role": "SQL Developer Intern",
+    "period": "Jun — Aug 2023",
+    "location": "Remote",
+    "bullets": [
+      "Optimized complex SQL queries and stored procedures, improving report generation performance by 40% for internal analytics dashboards.",
+      "Designed and normalized relational database schemas for client projects, enforcing referential integrity and reducing data redundancy."
+    ]
+  }
+]

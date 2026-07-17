@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "title": "Distributed AI Code Generation SaaS",
+    "description": "Enterprise-grade SaaS platform for AI-powered code generation with distributed task processing, subscription billing, and auto-scaling infrastructure.",
+    "stack": ["Spring Boot", "Spring AI", "Kubernetes", "Redis", "PostgreSQL", "Stripe"],
+    "categories": ["java", "ai"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 2,
+    "title": "Razorpay Clone Payment Platform",
+    "description": "Full-stack payment gateway clone with real-time transaction processing, merchant dashboards, and secure payment flow integration.",
+    "stack": ["Spring Boot", "React.js", "MySQL", "Razorpay API"],
+    "categories": ["java", "react"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 3,
+    "title": "KnowledgeHub AI",
+    "description": "Personal knowledge management system with 111 documented requirements, ER diagrams, and interactive React/Flutter prototypes for intelligent note organization.",
+    "stack": ["React.js", "Flutter", "Spring Boot", "PostgreSQL"],
+    "categories": ["java", "react", "ai"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 4,
+    "title": "Hospital Management System",
+    "description": "Comprehensive hospital administration platform with role-based access control, patient records management, and secure JWT authentication.",
+    "stack": ["Spring Boot", "Spring Security", "JWT", "MySQL"],
+    "categories": ["java"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 5,
+    "title": "API Playground",
+    "description": "Interactive API testing and documentation platform for developers to explore, test, and share REST API endpoints in real-time.",
+    "stack": ["Spring Boot", "REST APIs", "Swagger", "React.js"],
+    "categories": ["java", "react"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 6,
+    "title": "Tours & Travels Platform",
+    "description": "Travel booking application with destination search, itinerary planning, and user review system for a seamless travel experience.",
+    "stack": ["Spring Boot", "React.js", "MySQL", "REST APIs"],
+    "categories": ["java", "react"],
+    "github": "https://github.com/sou060",
+    "live": null
+  },
+  {
+    "id": 7,
+    "title": "LeetCode-Style Coding Platform",
+    "description": "Online coding challenge platform with code execution engine, AI-powered hint assistant, and progress tracking for competitive programming practice.",
+    "stack": ["Spring Boot", "React.js", "Docker", "AI Hints"],
+    "categories": ["java", "react", "ai"],
+    "github": "https://github.com/sou060",
+    "live": null
+  }
+]
