@@ -8,14 +8,14 @@ A full-stack, terminal-inspired developer portfolio designed to showcase backend
 
 This repository is a monorepo containing both the frontend client and the backend API services:
 
-- **Frontend (`/`)**: A fast, responsive Single Page Application built with React.js and Vite. It utilizes code-splitting (`React.lazy`) for performance and custom CSS variables for a sleek dark mode theme.
-- **Backend (`/portfolio-backend`)**: A robust Spring Boot (Java 17) application handling live API interactions (Contact Form and Guestbook) connected to a PostgreSQL database.
+- **Frontend (`/`)**: A fast, responsive Single Page Application built with React.js and Vite. It utilizes code-splitting (`React.lazy`) for performance, custom CSS variables for a sleek dark mode theme, and Formspree for serverless contact form handling.
+- **Backend (`/portfolio-backend`)**: A robust Spring Boot (Java 17) proof-of-concept API connected to a PostgreSQL database. (Note: The live frontend uses serverless Formspree for the contact form to simplify deployment).
 
 ## ✨ Key Features
 
 - **Terminal-Inspired Design**: Custom CSS providing a unique, developer-focused aesthetic without relying on massive UI libraries.
 - **Live GitHub Integration**: Dynamically fetches and displays recent public repositories using the GitHub API.
-- **Full-Stack Guestbook**: Visitors can leave messages that are persisted in a PostgreSQL database via the Spring Boot API.
+- **Serverless Contact Form**: Integrated with Formspree for seamless message delivery without requiring a dedicated backend server.
 - **Code-Split Routing**: Optimized for performance with React Router and Suspense.
 - **CI/CD Ready**: Configured with GitHub Actions to automatically verify frontend and backend builds on every push/PR.
 - **Accessible & SEO Optimized**: Semantic HTML, Open Graph tags, Twitter Cards, and high-visibility keyboard focus states.
@@ -26,7 +26,13 @@ This repository is a monorepo containing both the frontend client and the backen
 
 ### 1. Frontend (React / Vite)
 
-Ensure you have Node.js (v20+) installed.
+Ensure you have Node.js (v24+) installed.
+
+#### Environment Variables
+Create a `.env` file in the root directory for the contact form:
+```env
+VITE_FORMSPREE_ID=your_formspree_id_here
+```
 
 ```bash
 # Install dependencies
