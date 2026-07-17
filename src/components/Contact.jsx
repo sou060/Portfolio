@@ -26,15 +26,26 @@ export default function Contact() {
     }
 
     setSubmitting(true);
-    // Post to the Spring Boot backend
-    fetch('http://localhost:8080/api/contact', {
+    const formspreeId = import.meta.env.VITE_FORMSPREE_ID;
+    
+    if (!formspreeId) {
+      showToast('Formspree ID is not configured. (Check VITE_FORMSPREE_ID)', 'error');
+      setSubmitting(false);
+      return;
+    }
+
+    // Post to Formspree
+    fetch(`https://formspree.io/f/${formspreeId}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
       body: JSON.stringify(formData)
     })
       .then(res => {
         if (!res.ok) throw new Error('Failed to send');
-        return res.text();
+        return res.json();
       })
       .then(() => {
         showToast('Message sent successfully! I will get back to you soon.');
@@ -43,7 +54,7 @@ export default function Contact() {
       })
       .catch(err => {
         console.error(err);
-        showToast('Failed to connect to the backend server.', 'error');
+        showToast('Failed to send message.', 'error');
         setSubmitting(false);
       });
   };
