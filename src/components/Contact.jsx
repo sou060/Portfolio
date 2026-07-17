@@ -3,7 +3,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useToast } from '../hooks/useToast';
 
 export default function Contact() {
-  const { ref, isVisible } = useScrollReveal();
+  const [ref, isVisible] = useScrollReveal();
   const [toast, showToast] = useToast();
   
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });

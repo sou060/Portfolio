@@ -7,7 +7,6 @@ import Nav from './components/Nav';
 // Lazy load routes for code splitting
 const Home = lazy(() => import('./pages/Home'));
 const CaseStudyView = lazy(() => import('./pages/CaseStudyView'));
-const GuestbookPage = lazy(() => import('./pages/GuestbookPage'));
 
 // A simple fallback component while chunks load
 const PageLoader = () => (
@@ -25,7 +24,6 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects/:slug" element={<CaseStudyView />} />
-            <Route path="/guestbook" element={<GuestbookPage />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

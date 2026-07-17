@@ -76,10 +76,6 @@ export default function Nav() {
         </a>
 
         <div className="nav-right">
-          <Link to="/guestbook" className="nav-link" onClick={() => setMenuOpen(false)}>
-            Guestbook
-          </Link>
-
           <button
             className="theme-toggle"
             onClick={toggleTheme}
