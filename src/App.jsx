@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 import { ThemeProvider } from './hooks/useTheme';
 import Nav from './components/Nav';
@@ -53,6 +54,7 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <AnimatedRoutes />
         </Suspense>
+        <Analytics />
       </BrowserRouter>
     </ThemeProvider>
   );
