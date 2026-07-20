@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
+import { motion } from 'framer-motion';
 
 const sections = [
   { id: 'about', label: 'About' },
@@ -69,18 +70,33 @@ export default function Nav() {
   };
 
   return (
-    <nav className="nav">
+    <motion.nav 
+      className="nav"
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+    >
       <div className="container">
-        <a href="/" className="nav-logo" onClick={handleLogoClick}>
+        <motion.a 
+          href="/" 
+          className="nav-logo"
+          onClick={handleLogoClick}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.2 }}
+        >
           <span className="chevron">&gt;</span> sourav.dev
-        </a>
+        </motion.a>
 
         <div className="nav-right">
-          <button
+          <motion.button
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
           >
             <span className={`theme-icon ${theme === 'dark' ? 'visible' : ''}`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -92,33 +108,39 @@ export default function Nav() {
                 <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
               </svg>
             </span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             className={`nav-hamburger ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
           >
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </motion.button>
         </div>
 
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {sections.map(({ id, label }) => (
-            <a
+            <motion.a
               key={id}
               href={`#${id}`}
               className={`nav-link ${activeSection === id ? 'active' : ''}`}
               onClick={(e) => handleClick(e, id)}
+              whileHover={{ x: 4, transition: { duration: 0.2 } }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
             >
               {label}
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }

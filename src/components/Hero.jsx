@@ -1,10 +1,57 @@
+import { useState, useEffect, useRef } from 'react';
+import Particles from './Particles';
+
 export default function Hero() {
+  const [isTyping, setIsTyping] = useState(false);
+  const [showCursor, setShowCursor] = useState(true);
+  const commandRef = useRef(null);
+
+  useEffect(() => {
+    // Start typing animation after a short delay
+    const typingTimer = setTimeout(() => {
+      setIsTyping(true);
+    }, 500);
+
+    // Blink cursor
+    const cursorInterval = setInterval(() => {
+      setShowCursor(prev => !prev);
+    }, 500);
+
+    return () => {
+      clearTimeout(typingTimer);
+      clearInterval(cursorInterval);
+    };
+  }, []);
+
+  // Typewriter effect for the command
+  const commandText = "whoami";
+  const [displayedText, setDisplayedText] = useState("");
+  const [typingIndex, setTypingIndex] = useState(0);
+
+  useEffect(() => {
+    if (!isTyping) return;
+
+    const typingInterval = setInterval(() => {
+      if (typingIndex < commandText.length) {
+        setDisplayedText(prev => prev + commandText[typingIndex]);
+        setTypingIndex(prev => prev + 1);
+      } else {
+        clearInterval(typingInterval);
+      }
+    }, 100);
+
+    return () => clearInterval(typingInterval);
+  }, [isTyping, typingIndex]);
+
   return (
     <section className="hero" id="hero">
+      <Particles />
       <div className="container">
         <div className="hero-content hero-animate">
           <div className="hero-terminal">
-            <span className="prompt">$</span> whoami<span className="cursor"></span>
+            <span className="prompt">$</span>
+            <span className="typing-text">{displayedText}</span>
+            {showCursor && <span className="cursor"></span>}
           </div>
 
           <h1 className="hero-name">Sourav Mondal</h1>
