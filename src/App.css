@@ -1706,3 +1706,141 @@ textarea:focus-visible {
 .contact-link:hover {
   transform: translateX(4px);
 }
+
+
+/* ========================================
+   LINK UNDERLINE ANIMATION
+   ======================================== */
+.link-underline {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Center-growing underline */
+.link-underline-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-underline-center:hover::after {
+  width: 100%;
+  left: 0;
+  transform: translateX(0);
+}
+
+/* Gradient underline */
+.link-underline-gradient::after {
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+}
+
+
+/* ========================================
+   PARTICLE EFFECTS
+   ======================================== */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 15s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) translateX(50px);
+    opacity: 0;
+  }
+}
+
+/* Particle container for hero */
+.hero-content {
+  position: relative;
+}
+
+/* Glowing particle effect */
+.particle-glow {
+  box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+}
+
+/* Reduced motion for particles */
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none;
+    opacity: 0.3;
+  }
+}
+
+
+/* ========================================
+   IMAGE ZOOM ANIMATION
+   ======================================== */
+.image-zoom {
+  overflow: hidden;
+  position: relative;
+}
+
+.image-zoom img {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.image-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* For project card icons */
+.project-card-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+}
+
+.project-card:hover .project-card-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* For any SVG icons */
+.svg-icon {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.svg-icon:hover {
+  transform: scale(1.1);
+}

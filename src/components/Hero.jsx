@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import Particles from './Particles';
 
 export default function Hero() {
   const [isTyping, setIsTyping] = useState(false);
@@ -44,6 +45,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="hero">
+      <Particles />
       <div className="container">
         <div className="hero-content hero-animate">
           <div className="hero-terminal">
@@ -57,7 +59,7 @@ export default function Hero() {
           <p className="hero-title">Java Backend Engineer</p>
 
           <p className="hero-tagline">
-            Building enterprise-grade backend systems  from COBOL modernization to cloud-native microservices.
+            Building enterprise-grade backend systems — from COBOL modernization to cloud-native microservices.
           </p>
 
           <div className="hero-location">
