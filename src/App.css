@@ -1632,3 +1632,77 @@ textarea:focus-visible {
   outline: 2px solid var(--accent) !important;
   outline-offset: 2px !important;
 }
+
+
+/* ========================================
+   FORM INPUTS WITH FLOATING LABELS
+   ======================================== */
+.form-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1rem 0.8rem 0.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all var(--transition);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-input:focus + .floating-label,
+.form-input:not(:placeholder-shown) + .floating-label {
+  top: 6px;
+  font-size: 12px;
+  opacity: 1;
+}
+
+.form-input::placeholder {
+  opacity: 0;
+}
+
+.floating-label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-family: var(--font-body);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  opacity: 0.7;
+  background: var(--bg-primary);
+  padding: 0 4px;
+  z-index: 1;
+}
+
+.floating-label.active {
+  top: 6px;
+  font-size: 12px;
+  opacity: 1;
+  color: var(--accent);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Contact link hover effects */
+.contact-link {
+  transition: all var(--transition);
+}
+
+.contact-link:hover {
+  transform: translateX(4px);
+}
